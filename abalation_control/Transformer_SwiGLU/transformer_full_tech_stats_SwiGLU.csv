@@ -1,0 +1,7 @@
+Chỉ số,Transformer SwiGLU
+Tổng tham số (Parameters),"5,839,776"
+Kích thước mô hình (MB),27.18
+VRAM Inference (MB),36.61
+Latency (câu đầu tiên - ms),20.60
+Throughput (câu/giây),27.92
+Xấp xỉ FLOPs/token,"11,679,552"

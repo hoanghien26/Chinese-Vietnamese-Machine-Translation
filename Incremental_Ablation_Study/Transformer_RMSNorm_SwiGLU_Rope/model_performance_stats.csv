@@ -1,0 +1,6 @@
+Metric,Value
+Total Parameters,"4,813,216"
+Model Size (MB),18.36
+Latency/Sentence (s),0.0483
+Inference VRAM (MB),92.73
+Throughput (sent/s),20.71

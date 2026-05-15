@@ -1,0 +1,14 @@
+{
+  "test_bleu": 36.02026302457238,
+  "test_chrf": 52.56972162972945,
+  "val_bleu": 37.786379854552024,
+  "beam_size": 4,
+  "alpha": 0.4,
+  "model": "v15",
+  "d_model": 512,
+  "n_layers": 6,
+  "n_heads": 8,
+  "d_ff": 2048,
+  "rdrop_alpha": 5.0,
+  "load_path": "/content/ce_mrt_avg_v15.pt"
+}

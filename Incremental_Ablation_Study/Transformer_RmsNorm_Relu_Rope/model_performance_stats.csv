@@ -1,0 +1,7 @@
+Metric,Value
+Số tham số,"4,685,216"
+Latency/câu (ms),33.78
+Throughput (câu/s),29.60
+VRAM inference (MB),89.12
+Model size (MB),17.90
+FLOPs/token (approx),"1,572,864"

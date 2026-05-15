@@ -1,0 +1,6 @@
+Metric,Score
+Test Overall BLEU,25.53
+Test Overall chrF++,38.05
+Test BLEU (Short <=6),25.75
+Test BLEU (Med 6-12),30.59
+Test BLEU (Long >12),18.82

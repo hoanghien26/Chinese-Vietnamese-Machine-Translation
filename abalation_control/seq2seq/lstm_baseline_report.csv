@@ -1,0 +1,10 @@
+Metric,LSTM+Attention
+Overall BLEU,25.53
+Overall chrF++,38.05
+BLEU (Short ≤6),25.75
+BLEU (Med 6-12),30.59
+BLEU (Long >12),18.82
+Avg Time/Epoch (s),49.7
+Peak VRAM (MB),1617.0
+Epochs thực tế,13.0
+Total Samples (val),2783.0

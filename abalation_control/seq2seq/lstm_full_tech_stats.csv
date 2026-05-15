@@ -1,0 +1,7 @@
+Chỉ số,LSTM + Attention (Baseline)
+Tổng tham số (Parameters),"10,288,288"
+Kích thước mô hình (MB),39.25
+VRAM Inference (MB),225.31
+Latency (câu đầu tiên - ms),14.67
+Throughput (câu/giây),84.85
+Xấp xỉ FLOPs/token,"20,576,576"

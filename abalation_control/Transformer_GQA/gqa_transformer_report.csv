@@ -1,0 +1,10 @@
+Metric,GQA_Transformer_v4k
+Overall BLEU,22.5
+Overall chrF++,35.0
+BLEU (Short <=6),16.28
+BLEU (Med 7-12),27.28
+BLEU (Long >12),15.91
+Avg Time/Epoch (s),10.1
+Peak VRAM (MB),720.0
+Epochs thuc te,40.0
+Total Samples (test),3092.0

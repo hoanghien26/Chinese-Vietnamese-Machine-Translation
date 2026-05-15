@@ -1,0 +1,7 @@
+Chỉ số,Transformer (Original)
+Tổng tham số (Parameters),"6,232,992"
+Kích thước mô hình (MB),28.68
+VRAM Inference (MB),118.03
+Latency (câu đầu tiên - ms),27.03
+Throughput (câu/giây),25.95
+Xấp xỉ FLOPs/token,"12,465,984"

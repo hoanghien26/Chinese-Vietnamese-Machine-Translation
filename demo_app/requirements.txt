@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+pyngrok
+deep-translator
+sentencepiece
+sacrebleu
+nest-asyncio
+opencc-python-reimplemented

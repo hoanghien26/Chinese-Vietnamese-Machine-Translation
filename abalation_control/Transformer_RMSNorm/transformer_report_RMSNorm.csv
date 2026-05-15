@@ -1,0 +1,10 @@
+Metric,Transformer
+Overall BLEU,33.65
+Overall chrF++,46.29
+BLEU (Short ≤6),33.81
+BLEU (Med 6-12),38.79
+BLEU (Long >12),25.99
+Avg Time/Epoch (s),10.2
+Peak VRAM (MB),709.0
+Epochs thực tế,25.0
+Total Samples (val),3092.0

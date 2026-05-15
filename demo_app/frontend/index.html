@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NMT Demo — Transformer v15 (ZH→VI)</title>
+  <meta name="description" content="Demo dịch máy Trung-Việt bằng Transformer v15 (~48M tham số)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────────────── -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-logo">
+      <span class="logo-icon">🌐</span>
+      <div>
+        <h1 class="logo-title">NMT Demo</h1>
+        <p class="logo-sub">Transformer v15 · Trung → Việt</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span class="badge badge-blue">~48M tham số</span>
+      <span class="badge badge-green">BLEU ≈ 37.8</span>
+      <span id="status-badge" class="badge badge-gray">Đang kết nối...</span>
+    </div>
+  </div>
+</header>
+
+<!-- ── Main Content ───────────────────────────────────── -->
+<main class="main">
+
+  <!-- Demo Sentences -->
+  <section class="demo-bar">
+    <span class="demo-label">Câu mẫu:</span>
+    <div class="demo-chips" id="demo-chips">
+      <button class="chip" data-cat="Văn học">📚 Văn học</button>
+      <button class="chip" data-cat="Tin tức">📰 Tin tức</button>
+      <button class="chip" data-cat="Hội thoại">💬 Hội thoại</button>
+      <button class="chip" data-cat="Tục ngữ">📜 Tục ngữ</button>
+    </div>
+  </section>
+
+  <!-- Input / Output Row -->
+  <section class="io-row">
+    <!-- Input -->
+    <div class="io-card">
+      <div class="io-card-header">
+        <span class="io-label">📥 Văn bản tiếng Trung</span>
+        <button class="btn-icon" id="clear-btn" title="Xóa">✕</button>
+      </div>
+      <textarea id="input-text" class="io-textarea"
+        placeholder="Nhập câu tiếng Trung tại đây...&#10;例如：我爱学习自然语言处理。"
+        rows="5"></textarea>
+
+      <!-- BPE tokens -->
+      <div class="bpe-section" id="bpe-section" style="display:none">
+        <span class="bpe-label">Subword tokens (BPE):</span>
+        <div class="bpe-tokens" id="bpe-tokens"></div>
+      </div>
+
+      <div class="io-actions">
+        <button class="btn-primary" id="translate-btn">
+          <span id="translate-btn-text">🚀 Dịch</span>
+          <span id="translate-spinner" class="spinner" style="display:none"></span>
+        </button>
+        <div class="char-count" id="char-count">0 ký tự</div>
+      </div>
+    </div>
+
+    <!-- Output -->
+    <div class="io-card">
+      <div class="io-card-header">
+        <span class="io-label">📤 Kết quả dịch (Beam Search)</span>
+        <button class="btn-icon" id="copy-btn" title="Sao chép" style="display:none">📋</button>
+      </div>
+
+      <!-- Skeleton loader -->
+      <div id="output-skeleton" class="skeleton-wrapper" style="display:none">
+        <div class="skeleton skeleton-line w-90"></div>
+        <div class="skeleton skeleton-line w-70"></div>
+        <div class="skeleton skeleton-line w-50"></div>
+      </div>
+
+      <!-- Token confidence output -->
+      <div id="output-area" class="output-area">
+        <p class="output-placeholder">Bản dịch sẽ hiển thị ở đây...</p>
+      </div>
+
+      <!-- BLEU Calculator -->
+      <div class="bleu-section" id="bleu-section" style="display:none">
+        <div class="bleu-header">
+          <span class="bleu-label">🎯 Tính điểm BLEU</span>
+        </div>
+        <input type="text" id="reference-input" class="bleu-input"
+               placeholder="Nhập câu tham chiếu (tiếng Việt)..." />
+        <div id="bleu-result" class="bleu-result" style="display:none"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Tab Panel ──────────────────────────────────────── -->
+  <section class="tab-panel">
+    <div class="tab-nav" id="tab-nav">
+      <button class="tab-btn active" data-tab="beam">📊 Beam & Greedy</button>
+      <button class="tab-btn" data-tab="attention">🔥 Attention</button>
+      <button class="tab-btn" data-tab="google">🌐 Google Translate</button>
+    </div>
+
+    <!-- Tab: Beam & Greedy -->
+    <div class="tab-content active" id="tab-beam">
+      <div class="empty-state" id="beam-empty">
+        <p>Nhập câu và nhấn <strong>Dịch</strong> để xem kết quả Beam Search & Greedy Decode.</p>
+      </div>
+      <div id="beam-content" style="display:none"></div>
+    </div>
+
+    <!-- Tab: Attention Heatmap -->
+    <div class="tab-content" id="tab-attention">
+      <div class="empty-state" id="attn-empty">
+        <p>Attention heatmap sẽ hiển thị sau khi dịch.</p>
+      </div>
+      <div id="attn-content" style="display:none">
+        <div class="attn-controls">
+          <div class="ctrl-group">
+            <label class="ctrl-label">Lớp (Layer)</label>
+            <select id="layer-select" class="ctrl-select"></select>
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label">Đầu (Head)</label>
+            <select id="head-select" class="ctrl-select"></select>
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-label">Màu sắc</label>
+            <select id="color-select" class="ctrl-select">
+              <option value="Blues">Xanh dương</option>
+              <option value="Reds">Đỏ</option>
+              <option value="Greens">Xanh lá</option>
+              <option value="Purples">Tím</option>
+              <option value="YlOrRd">Cam-Đỏ</option>
+            </select>
+          </div>
+        </div>
+        <div id="attn-heatmap-container">
+          <div id="attn-heatmap"></div>
+        </div>
+        <p class="attn-hint">💡 Di chuột qua ô để xem giá trị attention chính xác.</p>
+      </div>
+    </div>
+
+    <!-- Tab: Google Translate -->
+    <div class="tab-content" id="tab-google">
+      <div class="empty-state" id="google-empty">
+        <p>So sánh với Google Translate sẽ hiển thị sau khi dịch.</p>
+      </div>
+      <div id="google-content" style="display:none">
+        <div class="compare-row">
+          <div class="compare-card">
+            <div class="compare-header">
+              <span class="compare-icon">🤖</span>
+              <span class="compare-title">Transformer v15 (Nghiên cứu)</span>
+              <span class="badge badge-blue">BLEU ≈ 37.8</span>
+            </div>
+            <div id="v15-result" class="compare-text"></div>
+          </div>
+          <div class="compare-card">
+            <div class="compare-header">
+              <span class="compare-icon">🌐</span>
+              <span class="compare-title">Google Translate (Thương mại)</span>
+              <div id="google-loading" class="inline-spinner" style="display:none"></div>
+            </div>
+            <div id="google-result" class="compare-text">
+              <span class="compare-placeholder">Đang tải...</span>
+            </div>
+          </div>
+        </div>
+        <div class="compare-note">
+          <span class="note-icon">ℹ️</span>
+          <span>So sánh cho thấy hiệu quả của mô hình nghiên cứu tự xây dựng so với hệ thống thương mại.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Toast Notification ─────────────────────────────── -->
+<div id="toast" class="toast" style="display:none"></div>
+
+<!-- ── Scripts ────────────────────────────────────────── -->
+<script src="js/attention.js"></script>
+<script src="js/beam.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

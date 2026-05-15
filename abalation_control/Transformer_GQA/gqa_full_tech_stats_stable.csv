@@ -1,0 +1,7 @@
+Chỉ số,GQA Transformer
+Tổng tham số (Parameters),"5,318,048"
+Kích thước mô hình (MB),25.20
+VRAM Inference (MB),34.97
+Latency (câu đầu tiên - ms),17.28
+Throughput (câu/giây),33.90
+Xấp xỉ FLOPs/token,"10,636,096"

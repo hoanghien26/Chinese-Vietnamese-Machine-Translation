@@ -1,0 +1,7 @@
+Metric,Value
+Total Parameters,"4,418,464"
+Model Size (MB),16.86
+Latency/Sentence (s),0.0424
+Inference VRAM (MB),86.2
+Throughput (sent/s),23.58
+FLOPs/token (approx),"8,836,928"

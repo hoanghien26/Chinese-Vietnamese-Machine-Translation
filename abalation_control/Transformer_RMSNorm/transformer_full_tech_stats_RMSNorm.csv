@@ -1,0 +1,7 @@
+Chỉ số,Transformer RMSNorm
+Tổng tham số (Parameters),"4,685,216"
+Kích thước mô hình (MB),22.78
+VRAM Inference (MB),32.15
+Latency (câu đầu tiên - ms),36.91
+Throughput (câu/giây),25.27
+Xấp xỉ FLOPs/token,"9,370,432"

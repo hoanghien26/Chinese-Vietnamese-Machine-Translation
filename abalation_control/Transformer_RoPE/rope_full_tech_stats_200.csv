@@ -1,0 +1,7 @@
+Chỉ số,Transformer+RoPE
+Tổng tham số (Parameters),"5,712,800"
+Kích thước mô hình (MB),21.83
+VRAM Inference (MB),31.27
+Latency (câu đầu tiên - ms),34.39
+Throughput (câu/giây),25.60
+Xấp xỉ FLOPs/token,"11,425,600"

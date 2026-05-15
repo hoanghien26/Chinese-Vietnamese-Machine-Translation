@@ -1,0 +1,10 @@
+Metric,RMSNorm_SwiGLU_RoPE
+Overall BLEU,33.74
+Overall chrF++,46.4
+BLEU (Short ≤6),29.62
+BLEU (Med 6-12),38.12
+BLEU (Long >12),27.29
+Avg Time/Epoch (s),11.5
+Peak VRAM (MB),728.0
+Epochs thực tế,31.0
+Total Samples (val),3092.0

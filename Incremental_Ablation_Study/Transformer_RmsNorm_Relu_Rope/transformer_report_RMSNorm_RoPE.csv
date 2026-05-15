@@ -1,0 +1,10 @@
+Metric,RMSNorm_ReLU_RoPE
+Overall BLEU,33.96
+Overall chrF++,46.17
+BLEU (Short ≤6),29.46
+BLEU (Med 6-12),38.62
+BLEU (Long >12),26.66
+Avg Time/Epoch (s),11.2
+Peak VRAM (MB),700.0
+Epochs thực tế,39.0
+Total Samples (val),3092.0

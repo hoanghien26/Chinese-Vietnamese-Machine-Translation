@@ -1,0 +1,10 @@
+Metric,Transformer_SwiGLU_FixedDim
+Overall BLEU,29.12
+Overall chrF++,41.76
+BLEU (Short ≤6),24.29
+BLEU (Med 6-12),34.35
+BLEU (Long >12),21.62
+Avg Time/Epoch (s),11.4
+Peak VRAM (MB),805.0
+Epochs thực tế,40.0
+Total Samples (val),2783.0
